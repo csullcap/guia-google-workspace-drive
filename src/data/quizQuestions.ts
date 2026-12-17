@@ -1,0 +1,22 @@
+export type QuizQuestionData = {
+  id: number
+  moduleId: string
+  question: string
+  options: { id: string; text: string }[]
+  correctAnswer: string
+  explanation: string
+}
+
+export const quizQuestions: QuizQuestionData[] = [
+  { id: 1, moduleId: 'organizacion', question: '¿Qué estructura facilita localizar un informe institucional?', options: [{ id: 'a', text: 'Todos los archivos en la raíz' }, { id: 'b', text: 'Institución / Administración / Informes / 2026' }, { id: 'c', text: 'Carpetas sin criterio común' }, { id: 'd', text: 'Diez niveles de subcarpetas' }], correctAnswer: 'b', explanation: 'Una jerarquía breve, lógica y consistente permite comprender la ubicación del documento.' },
+  { id: 2, moduleId: 'organizacion', question: '¿Cuál es el nombre más descriptivo?', options: [{ id: 'a', text: 'final2.docx' }, { id: 'b', text: 'nuevo.docx' }, { id: 'c', text: 'Informe_Mantenimiento_2026-11.docx' }, { id: 'd', text: 'documento.docx' }], correctAnswer: 'c', explanation: 'Incluye el tipo de documento, su asunto y una fecha normalizada.' },
+  { id: 3, moduleId: 'organizacion', question: 'Después de crear un documento desde “Nuevo”, ¿qué conviene hacer?', options: [{ id: 'a', text: 'Dejarlo sin nombre' }, { id: 'b', text: 'Publicarlo en internet' }, { id: 'c', text: 'Crear varias copias' }, { id: 'd', text: 'Nombrarlo y ubicarlo en la carpeta correspondiente' }], correctAnswer: 'd', explanation: 'Nombrar y clasificar desde el inicio evita documentos dispersos.' },
+  { id: 4, moduleId: 'seguridad', question: '¿Qué permiso corresponde a una persona que solo debe consultar un reglamento?', options: [{ id: 'a', text: 'Lector' }, { id: 'b', text: 'Comentador' }, { id: 'c', text: 'Editor' }, { id: 'd', text: 'Administrador' }], correctAnswer: 'a', explanation: 'El permiso Lector aplica el principio de acceso mínimo para una consulta.' },
+  { id: 5, moduleId: 'seguridad', question: '¿Qué modalidad es más adecuada para documentación administrativa interna dirigida a personas concretas?', options: [{ id: 'a', text: 'Cualquier persona con el enlace' }, { id: 'b', text: 'Acceso restringido' }, { id: 'c', text: 'Publicación abierta' }, { id: 'd', text: 'Sin permisos' }], correctAnswer: 'b', explanation: 'El acceso restringido limita la consulta a las personas autorizadas.' },
+  { id: 6, moduleId: 'colaboracion', question: '¿Por qué usar una unidad compartida para documentos de equipo?', options: [{ id: 'a', text: 'Para ocultar los archivos' }, { id: 'b', text: 'Para evitar cualquier permiso' }, { id: 'c', text: 'Para que la documentación no dependa de una sola cuenta' }, { id: 'd', text: 'Para eliminar el historial' }], correctAnswer: 'c', explanation: 'Los archivos pertenecen al equipo y favorecen la continuidad institucional.' },
+  { id: 7, moduleId: 'colaboracion', question: '¿Qué práctica reduce la proliferación de copias de un documento?', options: [{ id: 'a', text: 'Enviar adjuntos nuevos en cada revisión' }, { id: 'b', text: 'Trabajar en una fuente compartida y usar comentarios' }, { id: 'c', text: 'Descargarlo después de cada cambio' }, { id: 'd', text: 'Renombrarlo como “final”' }], correctAnswer: 'b', explanation: 'Una fuente compartida centraliza cambios, comentarios y decisiones.' },
+  { id: 8, moduleId: 'recuperacion', question: 'Antes de restaurar una versión anterior, ¿qué se debe hacer?', options: [{ id: 'a', text: 'Verificar fechas, autores y contenido' }, { id: 'b', text: 'Eliminar el archivo actual' }, { id: 'c', text: 'Compartirlo públicamente' }, { id: 'd', text: 'Vaciar la papelera' }], correctAnswer: 'a', explanation: 'Comparar la versión evita restaurar contenido equivocado.' },
+  { id: 9, moduleId: 'seguridad', question: '¿Cuándo conviene revisar y retirar accesos?', options: [{ id: 'a', text: 'Nunca' }, { id: 'b', text: 'Solo al crear el archivo' }, { id: 'c', text: 'Al cerrar proyectos y de forma periódica' }, { id: 'd', text: 'Después de hacerlo público' }], correctAnswer: 'c', explanation: 'Los permisos deben mantenerse actualizados cuando cambian las responsabilidades.' },
+  { id: 10, moduleId: 'seguridad', question: '¿Qué debes confirmar antes de copiar un enlace?', options: [{ id: 'a', text: 'Solo el color de la carpeta' }, { id: 'b', text: 'Contenido, audiencia y permiso' }, { id: 'c', text: 'Que el nombre diga “final”' }, { id: 'd', text: 'Que todos sean editores' }], correctAnswer: 'b', explanation: 'Esta verificación reduce el riesgo de compartir información con acceso excesivo.' },
+]
+
