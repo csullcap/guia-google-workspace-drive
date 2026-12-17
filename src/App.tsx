@@ -1,21 +1,36 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
+import { LearningLayout } from './components/layout/LearningLayout'
 import { HeroSection } from './components/sections/HeroSection'
 import { VideoSection } from './components/sections/VideoSection'
 import { IntroductionSection } from './components/sections/IntroductionSection'
-import { LearningModules } from './components/sections/LearningModules'
-import { QuizSection } from './components/quiz/QuizSection'
 import { RecommendationsSection } from './components/sections/RecommendationsSection'
 import { ResourcesSection } from './components/sections/ResourcesSection'
 import { useReducedMotion } from './hooks/useReducedMotion'
+import { modules } from './data/practices'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-function App() {
+type Route = { view: 'home' | 'module' | 'quiz'; moduleId?: string; section?: string }
+
+function readRoute(): Route {
+  const raw = window.location.hash.replace(/^#\/?/, '') || 'inicio'
+  const [path, query = ''] = raw.split('?')
+  const params = new URLSearchParams(query)
+  if (path === 'evaluacion') return { view: 'quiz' }
+  if (path.startsWith('modulo/')) {
+    const requested = path.split('/')[1]
+    const moduleId = modules.some((module) => module.id === requested) ? requested : modules[0].id
+    return { view: 'module', moduleId }
+  }
+  return { view: 'home', section: params.get('seccion') ?? undefined }
+}
+
+function Presentation() {
   const root = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   useGSAP(() => {
@@ -26,12 +41,27 @@ function App() {
     gsap.to('.reading-progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: .15 } })
   }, { scope: root, dependencies: [reduced] })
 
-  return <div ref={root}>
+  return <div ref={root}><Header /><main id="contenido"><HeroSection /><VideoSection /><IntroductionSection /><RecommendationsSection /><div id="fuentes"><ResourcesSection /></div></main><Footer /></div>
+}
+
+function App() {
+  const [route, setRoute] = useState<Route>(readRoute)
+  useEffect(() => {
+    const update = () => setRoute(readRoute())
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    if (route.view === 'home' && route.section) requestAnimationFrame(() => document.getElementById(route.section!)?.scrollIntoView())
+  }, [route])
+
+  return <>
     <a className="skip-link" href="#contenido">Saltar al contenido</a><div className="reading-progress" aria-hidden="true" />
-    <Header />
-    <main id="contenido"><HeroSection /><VideoSection /><IntroductionSection /><LearningModules /><QuizSection /><RecommendationsSection /><ResourcesSection /></main>
-    <Footer />
-  </div>
+    {route.view === 'home' && <Presentation />}
+    {route.view === 'module' && <LearningLayout moduleId={route.moduleId} />}
+    {route.view === 'quiz' && <LearningLayout showQuiz />}
+  </>
 }
 
 export default App

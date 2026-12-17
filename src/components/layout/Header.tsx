@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const links = [
-  ['organizacion', 'Organización'], ['seguridad', 'Seguridad'], ['colaboracion', 'Colaboración'],
-  ['recuperacion', 'Recuperación'], ['evaluacion', 'Evaluación'],
-]
+const links = [['inicio', 'Inicio'], ['video', 'Video'], ['recorrido', 'Ruta de aprendizaje'], ['fuentes', 'Fuentes']]
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -15,7 +12,7 @@ export function Header() {
 
   return <header className="site-header">
     <div className="nav-shell">
-      <a className="brand" href="#inicio" aria-label="Guía Drive, ir al inicio">
+      <a className="brand" href="#/inicio" aria-label="Guía Drive, ir al inicio">
         <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
         <span>Guía <b>Drive</b></span>
       </a>
@@ -24,8 +21,8 @@ export function Header() {
         <span aria-hidden="true">{open ? '×' : '☰'}</span>
       </button>
       <nav id="main-nav" className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Navegación principal">
-        {links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="nav-cta" href="#recorrido" onClick={() => setOpen(false)}>Explorar la guía <span aria-hidden="true">→</span></a>
+        {links.map(([id, label]) => <a key={id} href={id === 'inicio' ? '#/inicio' : `#/inicio?seccion=${id}`} onClick={() => setOpen(false)}>{label}</a>)}
+        <a className="nav-cta" href="#/modulo/organizacion" onClick={() => setOpen(false)}>Entrar a los módulos <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>

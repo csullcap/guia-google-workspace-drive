@@ -25,8 +25,8 @@ export function HeroSection() {
         <h1>Tu Drive, <span>organizado.</span><br />Tu información, <em>segura.</em></h1>
         <p className="hero-copy">Aprende a gestionar documentos, compartir información y colaborar de manera eficiente con tu cuenta institucional.</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#recorrido">Comenzar el recorrido <span aria-hidden="true">↓</span></a>
-          <a className="button button-secondary" href="#video"><span className="play-mini" aria-hidden="true">▶</span> Ver video</a>
+          <a className="button button-primary" href="#/modulo/organizacion">Comenzar los módulos <span aria-hidden="true">→</span></a>
+          <a className="button button-secondary" href="#/inicio?seccion=video"><span className="play-mini" aria-hidden="true">▶</span> Ver video</a>
         </div>
         <div className="trust-row" aria-label="Características de la guía">
           <span><b aria-hidden="true">✓</b> 10 buenas prácticas</span><span><b aria-hidden="true">✓</b> Evaluación final</span><span><b aria-hidden="true">✓</b> Sin registro</span>
@@ -39,7 +39,7 @@ export function HeroSection() {
         <div className="floating-note note-two"><span>✓</span><div><b>Acceso verificado</b><small>Comparte solo con quien corresponde</small></div></div>
       </div>
     </div>
-    <a href="#video" className="scroll-cue"><span aria-hidden="true">↧</span> Desliza para aprender</a>
+    <a href="#/inicio?seccion=video" className="scroll-cue"><span aria-hidden="true">↧</span> Conoce la propuesta</a>
   </section>
 }
 

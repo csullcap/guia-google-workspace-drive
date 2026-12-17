@@ -1,6 +1,17 @@
 # Guía interactiva de buenas prácticas de Google Drive
 
-Landing educativa de una sola página para orientar el uso responsable de Google Drive con cuentas institucionales de Google Workspace. Incluye cuatro módulos, diez buenas prácticas, recorridos visuales con GSAP y una evaluación local de diez preguntas.
+Experiencia educativa para orientar el uso responsable de Google Drive con cuentas institucionales de Google Workspace. La presentación pública está separada del área de aprendizaje. Esta última utiliza una navegación lateral y muestra cada módulo de forma independiente. Incluye cuatro módulos, diez buenas prácticas, recorridos visuales con GSAP y una evaluación local de diez preguntas.
+
+## Navegación
+
+- `#/inicio`: presentación, video, ruta de aprendizaje y fuentes.
+- `#/modulo/organizacion`: módulo 1.
+- `#/modulo/seguridad`: módulo 2.
+- `#/modulo/colaboracion`: módulo 3.
+- `#/modulo/recuperacion`: módulo 4.
+- `#/evaluacion`: evaluación final.
+
+En escritorio, los módulos se organizan en una barra lateral persistente. En móvil se reemplaza por un selector compacto para mantener disponible el contenido.
 
 ## Tecnologías
 
@@ -44,7 +55,9 @@ La implementación incluye navegación por teclado, enlace para saltar al conten
 
 ## Estado de validación
 
-- Compilación de producción y lint: consultar el reporte de la última entrega.
+- `npm run build`: aprobado con Vite 8.4.4 (43 módulos transformados).
+- `npm run lint`: aprobado sin errores ni advertencias de código.
 - Capturas auténticas: pendientes de incorporación.
 - Video y transcripción: pendientes del ID y contenido definitivos.
+- Revisión visual automatizada: no completada porque el host de acceso al navegador no estuvo disponible en el entorno de desarrollo.
 - Lighthouse, axe y pruebas con lectores de pantalla: pendientes de validación en el entorno publicado con recursos finales.
