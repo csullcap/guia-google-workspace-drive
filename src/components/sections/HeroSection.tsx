@@ -33,10 +33,11 @@ export function HeroSection() {
         </div>
       </div>
       <div className="hero-visual">
-        <div className="visual-glow" aria-hidden="true" />
         <MediaPlaceholder src="/images/drive/drive-principal.webp" alt="Pantalla principal de Google Drive con navegación, carpetas y archivos." label="Captura principal pendiente" />
-        <div className="floating-note note-one"><span>01</span><div><b>Empieza con orden</b><small>Estructura clara y consistente</small></div></div>
-        <div className="floating-note note-two"><span>✓</span><div><b>Acceso verificado</b><small>Comparte solo con quien corresponde</small></div></div>
+        <div className="hero-notes">
+          <div className="hero-note"><span aria-hidden="true">↳</span><div><b>Empieza con orden</b><small>Estructura clara y consistente</small></div></div>
+          <div className="hero-note note-access"><span aria-hidden="true">✓</span><div><b>Acceso verificado</b><small>Comparte solo con quien corresponde</small></div></div>
+        </div>
       </div>
     </div>
     <a href="#/inicio?seccion=video" className="scroll-cue"><span aria-hidden="true">↧</span> Conoce la propuesta</a>

@@ -16,7 +16,7 @@ export function VideoSection() {
           </div>}
       </div>
       {id && <a className="text-link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer">Abrir directamente en YouTube ↗</a>}
-      <details className="transcript"><summary>Consultar transcripción</summary><p>La transcripción se incorporará junto con el video definitivo.</p></details>
+      <details className="transcript"><summary>Transcripción</summary><p>La transcripción todavía no está disponible en la guía.</p></details>
     </div>
   </section>
 }

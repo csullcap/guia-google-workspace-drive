@@ -8,7 +8,14 @@ export type Practice = {
   imageAlt: string
   steps: string[]
   tip: string
-  story?: { label: string; title: string; text: string; tone: 'blue' | 'green' | 'yellow' }[]
+  story?: {
+    label: string
+    title: string
+    text: string
+    tone: 'blue' | 'green' | 'yellow'
+    highlights: number[]
+    capture?: { src: string; alt: string }
+  }[]
 }
 
 export type LearningModule = {
@@ -50,12 +57,12 @@ const practices: Practice[] = [
     objective: 'Mantener el control sobre quién puede consultar o modificar documentos.',
     summary: 'Asigna el nivel mínimo necesario según la tarea. Las capacidades exactas pueden variar por tipo de archivo y por las políticas institucionales.',
     image: '/images/drive/permisos-acceso.webp', imageAlt: 'Ventana Compartir de Google Drive con selector de permisos.',
-    steps: ['Abre la ventana Compartir.', 'Identifica la responsabilidad de cada persona.', 'Selecciona Lector, Comentador o Editor.', 'Confirma destinatarios y permiso antes de enviar.'],
+    steps: ['Abre la ventana Compartir.', 'Identifica la responsabilidad de cada persona.', 'Selecciona Lector, Comentarista o Editor.', 'Confirma destinatarios y permiso antes de enviar.'],
     tip: 'Un reglamento suele requerir lectura; un borrador para observaciones, comentarios; un informe en equipo, edición.',
     story: [
-      { label: '01 · Consultar', title: 'Lector', text: 'Puede visualizar el contenido sin modificarlo.', tone: 'blue' },
-      { label: '02 · Opinar', title: 'Comentador', text: 'Puede consultar y comentar en archivos compatibles.', tone: 'yellow' },
-      { label: '03 · Crear', title: 'Editor', text: 'Puede modificar el contenido y colaborar en su edición.', tone: 'green' },
+      { label: '01 · Consultar', title: 'Lector', text: 'Puede visualizar el contenido sin modificarlo.', tone: 'blue', highlights: [0] },
+      { label: '02 · Opinar', title: 'Comentarista', text: 'Puede consultar y comentar en archivos compatibles.', tone: 'yellow', highlights: [1] },
+      { label: '03 · Crear', title: 'Editor', text: 'Puede modificar el contenido y colaborar en su edición.', tone: 'green', highlights: [2] },
     ],
   },
   {
@@ -66,9 +73,9 @@ const practices: Practice[] = [
     steps: ['Identifica a las personas destinatarias.', 'Selecciona la modalidad de acceso adecuada.', 'Verifica el permiso asociado al enlace.', 'Evita enlaces públicos innecesarios.'],
     tip: 'Tener un enlace no garantiza privacidad. Nunca publiques documentos confidenciales.',
     story: [
-      { label: 'Más control', title: 'Restringido', text: 'Solo acceden las personas autorizadas. Ideal para documentación interna.', tone: 'blue' },
-      { label: 'Dentro de la institución', title: 'Organización', text: 'Usuarios de la organización pueden acceder si la política lo permite.', tone: 'green' },
-      { label: 'Mayor exposición', title: 'Cualquier persona con el enlace', text: 'Úsalo solo para material público y cuando esté permitido.', tone: 'yellow' },
+      { label: 'Más control', title: 'Restringido', text: 'Solo acceden las personas autorizadas. Ideal para documentación interna.', tone: 'blue', highlights: [0] },
+      { label: 'Dentro de la institución', title: 'Organización', text: 'Usuarios de la organización pueden acceder si la política lo permite.', tone: 'green', highlights: [0, 1], capture: { src: '/images/drive/compartir-organizacion.webp', alt: 'Ventana Compartir con acceso de la organización y permiso Lector.' } },
+      { label: 'Mayor exposición', title: 'Cualquier usuario que tenga el vínculo', text: 'Úsalo solo para material público y cuando esté permitido.', tone: 'yellow', highlights: [0, 1, 2], capture: { src: '/images/drive/compartir-publico.webp', alt: 'Ventana Compartir con acceso por vínculo, permiso Lector y botón Copiar vínculo.' } },
     ],
   },
   {
@@ -95,16 +102,16 @@ const practices: Practice[] = [
     steps: ['Usa unidades compartidas para documentación de equipos.', 'Mantén una estructura comprensible.', 'Administra miembros y roles con cuidado.', 'Evita depender exclusivamente de una cuenta personal.'],
     tip: 'Su disponibilidad depende de la edición y de la configuración institucional.',
     story: [
-      { label: 'Responsabilidad individual', title: 'Mi unidad', text: 'Adecuada para archivos de trabajo bajo tu responsabilidad.', tone: 'blue' },
-      { label: 'Continuidad institucional', title: 'Unidad compartida', text: 'Los archivos permanecen con el equipo aunque cambien sus integrantes.', tone: 'green' },
-      { label: 'Gobernanza', title: 'Miembros y roles', text: 'Asigna capacidades según la función de cada integrante.', tone: 'yellow' },
+      { label: 'Responsabilidad individual', title: 'Mi unidad', text: 'Usa este espacio para los archivos de trabajo bajo tu responsabilidad.', tone: 'blue', highlights: [0, 1], capture: { src: '/images/drive/mi-unidad.webp', alt: 'Mi unidad seleccionada en la barra lateral, con carpetas y archivos en cuadrícula.' } },
+      { label: 'Continuidad institucional', title: 'Unidad compartida', text: 'Los archivos permanecen con el equipo aunque cambien sus integrantes.', tone: 'green', highlights: [0, 1] },
+      { label: 'Permisos del equipo', title: 'Miembros y roles', text: 'El panel Detalles muestra quién tiene acceso. Abre Administrar miembros para revisar qué rol tiene cada integrante.', tone: 'yellow', highlights: [2, 3] },
     ],
   },
   {
     id: 7, moduleId: 'colaboracion', title: 'Colabora en documentos de forma ordenada',
     objective: 'Aprovechar la edición conjunta sin perder claridad ni control.',
     summary: 'Comentarios, sugerencias e historial permiten coordinar aportes sin crear múltiples copias del mismo documento.',
-    image: '/images/drive/colaboracion-documentos.webp', imageAlt: 'Documento de Google con comentarios y herramientas de colaboración.',
+    image: '/images/drive/colaboracion-documentos.webp', imageAlt: 'Documento de Google con el panel de comentarios abierto y filtrado por hilos resueltos.',
     steps: ['Trabaja sobre una fuente compartida.', 'Usa comentarios para preguntas y asignaciones.', 'Usa sugerencias cuando los cambios deban revisarse.', 'Resuelve comentarios y comunica decisiones.'],
     tip: 'Evita enviar copias sucesivas: centraliza la colaboración en el documento autorizado.',
   },
@@ -113,12 +120,13 @@ const practices: Practice[] = [
     objective: 'Consultar cambios y recuperar información cuando sea posible.',
     summary: 'El historial ayuda a revisar o restaurar versiones en archivos compatibles; la papelera permite recuperar elementos eliminados mientras sigan disponibles.',
     image: '/images/drive/historial-versiones.webp', imageAlt: 'Historial de versiones abierto en un Documento de Google.',
-    steps: ['Abre el historial de versiones del archivo compatible.', 'Compara fechas, autores y cambios.', 'Restaura una versión solo después de verificarla.', 'Para eliminaciones, revisa la Papelera y selecciona Restaurar.'],
+    steps: ['Abre el historial de versiones del archivo compatible.', 'Compara fechas, autores y cambios.', 'Restablece una versión solo después de verificarla.', 'Para archivos eliminados, revisa la Papelera y selecciona Restablecer.'],
     tip: 'La recuperación depende del tipo de archivo, permisos, políticas y plazos de conservación.',
     story: [
-      { label: '01 · Investigar', title: 'Consulta el historial', text: 'Revisa cuándo cambió el documento y quién participó.', tone: 'blue' },
-      { label: '02 · Verificar', title: 'Compara versiones', text: 'Confirma que la versión elegida contiene la información necesaria.', tone: 'yellow' },
-      { label: '03 · Recuperar', title: 'Restaura con cuidado', text: 'Recupera una versión o un archivo de la papelera cuando corresponda.', tone: 'green' },
+      { label: '01 · Investigar', title: 'Consulta el historial', text: 'Revisa cuándo cambió el documento y quién participó.', tone: 'blue', highlights: [0] },
+      { label: '02 · Verificar', title: 'Compara versiones', text: 'Confirma que la versión elegida contiene la información necesaria.', tone: 'yellow', highlights: [1] },
+      { label: '03 · Recuperar una versión', title: 'Restablece la versión', text: 'Selecciona Restablecer esta versión después de comprobar el contenido.', tone: 'green', highlights: [2] },
+      { label: '04 · Recuperar un archivo', title: 'Revisa la papelera', text: 'Selecciona el archivo, abre su menú de tres puntos y elige Restablecer.', tone: 'blue', highlights: [0, 1, 2], capture: { src: '/images/drive/papelera-drive.webp', alt: 'Papelera de Mi unidad con un archivo seleccionado y la opción Restablecer visible en su menú.' } },
     ],
   },
 ]

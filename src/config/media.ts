@@ -1,4 +1,3 @@
 export const mediaConfig = {
-  youtubeVideoId: '',
-}
-
+  youtubeVideoId: "QO55SqeFiQo",
+};
